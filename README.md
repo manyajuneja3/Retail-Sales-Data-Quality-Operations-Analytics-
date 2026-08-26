@@ -2,6 +2,8 @@
 
 An end-to-end data engineering and analytics portfolio project featuring Python profiling & automated DQ validation engine, SQLite analytics suite, Excel operations workbench, and Power BI visual dashboard analyzing **100,000 retail transaction records**.
 
+![Power BI Dashboard Preview](powerbi/dashboard_screenshot.png)
+
 ---
 
 ## 🎯 Business Problem & Context
@@ -36,7 +38,7 @@ Raw Retail Sales Data (store_sales_data.csv - 100k rows)
     [4] Automated Excel Workbench (Retail_Sales_Data_Workbench.xlsx)
                        │
                        ▼
-    [5] Power BI Visual Dashboard (DAX & Setup Guide)
+    [5] Power BI Visual Dashboard (Retail_Sales_Dashboard.pbix)
                        │
                        ▼
     [6] Executive Insights Report
@@ -74,6 +76,8 @@ Retail-Sales-Data-Quality-Analytics/
 │   └── excel_workbench_guide.md          # Step-by-step Excel instructions & pivot guide
 │
 ├── powerbi/
+│   ├── Retail_Sales_Dashboard.pbix       # Completed Power BI project file
+│   ├── dashboard_screenshot.png          # Visual dashboard screenshot
 │   ├── dax_measures.dax                  # Formatted DAX measures
 │   └── dashboard_setup_guide.md          # Step-by-step Power BI building guide
 │
