@@ -1,0 +1,93 @@
+// ============================================================================
+// RETAIL SALES DATA OPERATIONS — POWER BI DAX MEASURES FILE
+// File: powerbi/dax_measures.dax
+// Description: Fully commented DAX measures for Power BI dashboard assembly.
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+// 1. Total Sales (INR)
+// Sums the total revenue generated across selected context.
+// ----------------------------------------------------------------------------
+Total Sales = 
+SUM(cleaned_data[Sales])
+
+
+// ----------------------------------------------------------------------------
+// 2. Total Profit (INR)
+// Sums the total gross profit across selected context.
+// ----------------------------------------------------------------------------
+Total Profit = 
+SUM(cleaned_data[Profit])
+
+
+// ----------------------------------------------------------------------------
+// 3. Total Orders
+// Counts distinct order transactions.
+// ----------------------------------------------------------------------------
+Total Orders = 
+DISTINCTCOUNT(cleaned_data[Order ID])
+
+
+// ----------------------------------------------------------------------------
+// 4. Total Quantity Sold
+// Sums total product units sold.
+// ----------------------------------------------------------------------------
+Total Quantity = 
+SUM(cleaned_data[Quantity])
+
+
+// ----------------------------------------------------------------------------
+// 5. Profit Margin %
+// Calculates effective profit margin ratio safely avoiding divide-by-zero.
+// ----------------------------------------------------------------------------
+Profit Margin % = 
+DIVIDE([Total Profit], [Total Sales], 0)
+
+
+// ----------------------------------------------------------------------------
+// 6. Average Order Value (AOV)
+// Calculates revenue generated per distinct order.
+// ----------------------------------------------------------------------------
+Average Order Value = 
+DIVIDE([Total Sales], [Total Orders], 0)
+
+
+// ----------------------------------------------------------------------------
+// 7. Clean Orders (PASS)
+// Counts total order transactions passing all data quality checks.
+// ----------------------------------------------------------------------------
+Clean Orders = 
+CALCULATE(
+    [Total Orders],
+    cleaned_data[DQ_Status] = "PASS"
+)
+
+
+// ----------------------------------------------------------------------------
+// 8. Flagged Orders (FLAGGED)
+// Counts total order transactions flagged for data quality anomalies.
+// ----------------------------------------------------------------------------
+Flagged Orders = 
+CALCULATE(
+    [Total Orders],
+    cleaned_data[DQ_Status] = "FLAGGED"
+)
+
+
+// ----------------------------------------------------------------------------
+// 9. Data Quality Pass Rate %
+// Computes operational data quality score.
+// ----------------------------------------------------------------------------
+Data Quality Pass Rate % = 
+DIVIDE([Clean Orders], [Total Orders], 0)
+
+
+// ----------------------------------------------------------------------------
+// 10. Year-Mismatch Exception Count
+// Counts orders violating the Order Date year rule.
+// ----------------------------------------------------------------------------
+Year Mismatch Exceptions = 
+CALCULATE(
+    COUNTROWS(cleaned_data),
+    CONTAINSSTRING(cleaned_data[DQ_Issue_Types], "DQ_YEAR_MISMATCH")
+)

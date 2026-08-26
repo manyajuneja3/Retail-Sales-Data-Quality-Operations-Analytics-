@@ -1,0 +1,10 @@
+Metric / Rule,Value / Count,Percentage
+Total Processed Records,100000,100.0%
+Clean Records (PASS),57,0.06%
+Flagged Records (FLAGGED),99943,99.94%
+Rule: DQ_YEAR_MISMATCH,80023,80.02%
+Rule: DQ_SALES_DATE_TIMING,99708,99.71%
+Rule: DQ_SHIP_DATE_TIMING,0,0.0%
+Rule: DQ_NUMERIC_OUTOFBOUNDS,0,0.0%
+Rule: DQ_POSTAL_CODE_INVALID,0,0.0%
+Rule: DQ_DUPLICATE_ORDER_ID,0,0.0%
